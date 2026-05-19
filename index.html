@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopHub — Product Catalog</title>
+
+  <!-- Google Fonts: Playfair Display for headings, DM Sans for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+
+      <!-- Logo -->
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">&#9673;</span> ShopHub
+      </a>
+
+      <!-- Navigation links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#products-section">Products</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+
+      <!-- Cart icon with badge -->
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" title="Shopping Cart">
+          <span class="cart-icon">&#128722;</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <!-- Hamburger menu for mobile -->
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">New Season Arrivals</p>
+      <h1 class="hero-title">Discover <em>Premium</em><br />Products Online</h1>
+      <p class="hero-subtitle">
+        Browse our curated catalog of top-rated products across every category —
+        from tech gadgets to fashion essentials.
+      </p>
+      <div class="hero-cta">
+        <a href="#products-section" class="btn btn-primary">Shop Now</a>
+        <a href="#products-section" class="btn btn-outline">View All</a>
+      </div>
+    </div>
+    <!-- Decorative floating shapes -->
+    <div class="hero-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+  </section>
+
+  <!-- ===== STATS BAR ===== -->
+  <div class="stats-bar">
+    <div class="stat-item"><strong>194+</strong> Products</div>
+    <div class="stat-item"><strong>24</strong> Categories</div>
+    <div class="stat-item"><strong>4.8★</strong> Avg Rating</div>
+    <div class="stat-item"><strong>Free</strong> Shipping</div>
+  </div>
+
+  <!-- ===== PRODUCTS SECTION ===== -->
+  <section class="products-section" id="products-section">
+    <div class="section-container">
+
+      <!-- Section Header -->
+      <div class="section-header">
+        <h2 class="section-title">Our Products</h2>
+        <p class="section-subtitle">Explore our full range of quality items</p>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="controls">
+
+        <!-- Search bar -->
+        <div class="search-wrapper">
+          <span class="search-icon">&#128269;</span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search products..."
+            autocomplete="off"
+          />
+          <button class="search-clear" id="searchClear" title="Clear search">&#10005;</button>
+        </div>
+
+        <!-- Category filter dropdown -->
+        <select id="categoryFilter" class="category-select">
+          <option value="">All Categories</option>
+          <!-- Categories are populated dynamically by script.js -->
+        </select>
+
+        <!-- Sort dropdown -->
+        <select id="sortSelect" class="sort-select">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating-desc">Top Rated</option>
+        </select>
+
+        <button class="btn btn-primary" id="openAddProductBtn" type="button">
+          Add Product
+        </button>
+
+      </div>
+
+      <!-- Results count info -->
+      <p class="results-info" id="resultsInfo"></p>
+
+      <!-- Loading spinner — shown while fetching -->
+      <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+        <p>Loading products...</p>
+      </div>
+
+      <!-- Error message — shown on API failure -->
+      <div class="error-message" id="errorMessage" style="display:none;">
+        <span class="error-icon">&#9888;</span>
+        <p>Oops! Failed to load products. Please check your connection and try again.</p>
+        <button class="btn btn-primary" onclick="loadAllProducts()">Retry</button>
+      </div>
+
+      <!-- Product cards grid — populated dynamically -->
+      <div class="products-grid" id="productsGrid"></div>
+
+      <!-- Load more button -->
+      <div class="load-more-wrapper" id="loadMoreWrapper" style="display:none;">
+        <button class="btn btn-outline" id="loadMoreBtn">Load More Products</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== PRODUCT DETAIL MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="productModal">
+
+      <!-- Close button -->
+      <button class="modal-close" id="modalClose" title="Close">&#10005;</button>
+
+      <!-- Modal content is injected by script.js -->
+      <div class="modal-content" id="modalContent"></div>
+
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="footer">
+    <div class="footer-container">
+
+      <!-- Brand column -->
+      <div class="footer-brand">
+        <span class="nav-logo">
+          <span class="logo-icon">&#9673;</span> ShopHub
+        </span>
+        <p>Your one-stop online store for premium products at unbeatable prices.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#products-section">Products</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories column — populated dynamically -->
+      <div class="footer-links">
+        <h4>Categories</h4>
+        <ul id="footerCategories">
+          <li><a href="#">Loading...</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact column -->
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li>&#128231; hello@shophub.com</li>
+          <li>&#128222; +1 (555) 123-4567</li>
+          <li>&#128205; New York, USA</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        &copy; 2025 ShopHub. University Project — Built with
+        <a href="https://dummyjson.com" target="_blank">DummyJSON API</a>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- External JavaScript file -->
+  <script src="script.js"></script>
+
+</body>
+</html>
